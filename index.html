@@ -38,6 +38,7 @@
             --badge: #F3A712;
             --grid-line: rgba(255, 255, 255, 0.03);
             --flip-back-bg: rgba(255, 255, 255, 0.08);
+            --nav-bg: rgba(18, 12, 12, 0.7);
         }
 
         [data-theme="light"] {
@@ -54,6 +55,7 @@
             --footer-text: #1e293b88;
             --grid-line: rgba(0, 0, 0, 0.04);
             --flip-back-bg: rgba(255, 255, 255, 0.6);
+            --nav-bg: rgba(255, 255, 255, 0.72);
         }
 
         * {
@@ -61,6 +63,10 @@
             margin: 0;
             padding: 0;
             transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -209,41 +215,104 @@
             100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
         }
 
-        /* --- UI ELEMENTS --- */
-        .top-bar {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            z-index: 10;
+        @keyframes statusPulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 167, 18, 0.6); }
+            100% { box-shadow: 0 0 0 8px rgba(243, 167, 18, 0); }
         }
 
-        .theme-toggle {
-            background: var(--card);
+
+        .navbar {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 12px;
+            border-radius: 22px;
+            background: var(--nav-bg);
             border: 1px solid var(--card-border);
-            color: var(--text);
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+            max-width: calc(100vw - 16px);
         }
 
-        .theme-toggle:hover {
+        .nav-link {
+            position: relative;
+            min-width: 88px;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: var(--badge-bg);
+            color: var(--orange);
+        }
+
+        .nav-link.active {
+            color: var(--orange);
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 2px;
+            width: 16px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--orange);
+            transform: translateX(-50%);
+        }
+
+        .nav-logo {
+            width: 48px;
+            height: 48px;
+            margin: 0 10px;
+            flex: none;
+            border-radius: 50%;
+            overflow: hidden;
+            display: block;
+            border: 1px solid var(--card-border);
+            transition: transform .2s, border-color .3s, box-shadow .3s;
+        }
+
+        .nav-logo:hover {
+            transform: translateY(-2px) scale(1.06);
             border-color: var(--orange);
+            box-shadow: 0 0 15px rgba(255, 154, 31, 0.3);
+        }
+
+        .nav-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .hero {
             position: relative;
             overflow: hidden;
             min-height: 400px;
-            padding: 50px 7vw 60px;
+            padding: 120px 7vw 60px;
             background: transparent;
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
+
         }
 
         .hero .shape {
@@ -265,8 +334,8 @@
             line-height: 1;
             margin-bottom: 28px;
         }
-        .avatar{width:300px;height:340px;max-width: 100%;flex:none;border-radius:18px;display:grid;place-items:center;
-            color:#ffffff66;text-align:left;font-size:.95rem;padding:-10px;z-index:1}
+        .avatar{width:250px;height:340px;max-width: 100%;flex:none;display:grid;
+            color:#ffffff66;text-align:right;font-size:.95rem;z-index:1;margin-top: 9%; margin-left: auto}
         .avatar img{width:100%;height:100%;object-fit:cover}
 
         .socials {
@@ -303,6 +372,7 @@
 
         section {
             padding: 30px 5vw;
+            scroll-margin-top: 90px;
         }
 
         h2 {
@@ -549,6 +619,156 @@
             background: #991b1b;
         }
 
+        /* --- CAVERN'S ABYSS SECTION --- */
+        .abyss {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+        }
+
+        .abyss-media {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .abyss-main {
+            position: relative;
+            aspect-ratio: 16/10;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--badge-border);
+        }
+
+        .abyss-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: var(--nav-bg);
+            border: 1px solid var(--badge-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--orange);
+        }
+
+        .status-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--badge);
+            animation: statusPulse 1.6s infinite;
+        }
+
+        .abyss-shots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .abyss-shots div {
+            aspect-ratio: 16/10;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--badge-border);
+            transition: transform .2s, border-color .2s;
+        }
+
+        .abyss-shots div:hover {
+            transform: translateY(-3px);
+            border-color: var(--orange);
+        }
+
+        .abyss-shots img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .abyss-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            min-width: 0;
+        }
+
+        .abyss-info h3 {
+            font-size: 2.6rem;
+            color: var(--pink);
+            line-height: 1.05;
+            margin-bottom: 10px;
+        }
+
+        .abyss-info > div > p {
+            opacity: 0.85;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+
+        .abyss-features {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .abyss-features li {
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+        }
+
+        .abyss-features strong {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 4px;
+        }
+
+        .abyss-features span {
+            font-size: 0.98rem;
+            opacity: 0.85;
+        }
+
+        .abyss-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .abyss-actions .contact-btn {
+            justify-content: center;
+        }
+
         .insta-container {
             background: var(--card);
             backdrop-filter: blur(20px);
@@ -622,6 +842,42 @@
             .socials {
                 justify-content: center;
             }
+
+            .abyss {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:640px) {
+            .navbar {
+                top: 8px;
+                padding: 5px 6px;
+                gap: 0;
+            }
+
+            .nav-link {
+                min-width: 0;
+                padding: 8px 6px;
+                font-size: 0.64rem;
+            }
+
+            .nav-logo {
+                width: 38px;
+                height: 38px;
+                margin: 0 4px;
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            .abyss {
+                padding: 16px;
+            }
+
+            .abyss-actions {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -638,13 +894,19 @@
     <div class="particles-container" id="particles-container"></div>
 </div>
 
-<div class="top-bar">
-    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">Light Mode</button>
-</div>
+<!-- Floating centered nav: 3 links | logo | 2 links + theme toggle -->
+<nav class="navbar" aria-label="Main navigation">
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#games">Games</a>
+    <a class="nav-link" href="#abyss">Abyss</a>
+    <a class="nav-logo" href="#top" aria-label="Back to top" title="Oryx Studios"><img src="Highres%20ORYX.png" alt="Oryx logo"></a>
+    <a class="nav-link" href="#photos">Photos</a>
+    <a class="nav-link" href="#Skills">Skills</a>
+    <button class="nav-link" id="themeToggleBtn" onclick="toggleTheme()">Light</button>
+</nav>
 
-<header class="hero">
+<header class="hero" id="top">
     <div class="shape"><img src="ORYX11%20BW%20INV.png" alt="Oryx"></div>
-    <!-- <div class="avatar"><img src="exp.png" alt="Oryx"></div> -->
     <div class="hero-text">
         <h1>Hey! I'm Oryx, a self-taught game developer from Oman</h1>
         <nav class="socials">
@@ -654,6 +916,7 @@
             <a href="https://www.instagram.com/oryx_dev/" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Zm5.200-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200Z"/></svg></a>
         </nav>
     </div>
+    <div class="avatar"><img src="exp%20point%20png.png" alt="Oryx"></div>
 </header>
 
 <section id="about">
@@ -766,6 +1029,51 @@
     </div>
 </section>
 
+<!-- ONGOING PROJECT: swap the placeholder images below for real Cavern’s Abyss screenshots when you have them -->
+<section id="abyss">
+    <h2>Ongoing project</h2>
+    <div class="abyss">
+        <div class="abyss-media">
+            <div class="abyss-main">
+                <img src="Rkve9H.png" alt="Cavern’s Abyss (placeholder)">
+                <span class="status-badge"><span class="dot"></span>In Development</span>
+            </div>
+            <div class="abyss-shots">
+                <div><img src="NYyPiR.png" alt="Cavern’s Abyss screenshot 1 (placeholder)"></div>
+                <div><img src="ZiuBG2.png" alt="Cavern’s Abyss screenshot 2 (placeholder)"></div>
+                <div><img src="Highres%20ORYX.png" alt="Cavern’s Abyss screenshot 3 (placeholder)"></div>
+            </div>
+        </div>
+
+        <div class="abyss-info">
+            <div>
+                <div class="game-top-info">
+
+                </div>
+                <h3>Cavern’s Abyss</h3>
+                <div class="game-tags">
+                    <span class="tag">Puzzle</span>
+                    <span class="tag">Horror</span>
+                    <span class="tag">Exploration</span>
+                    <span class="tag">Single player</span>
+                </div>
+                <p>You fall into a well and wake up deep underground. The only way out is through the cave, so find your way through the dark, solve its puzzles, and try to make it back to the surface in one piece.</p>
+            </div>
+
+            <ul class="abyss-features">
+                <li><strong>// Survive</strong><span>You are alone. or not... you will find out xd</span></li>
+                <li><strong>// Cave puzzles</strong><span>Read the environment and work out the way forward, or don't... idc.</span></li>
+                <li><strong>// Slow-burn horror</strong><span>The deeper you go, the less the cave feels like just a cave. ts shakespear stuff is cringe istg-</span></li>
+            </ul>
+
+            <div class="abyss-actions">
+                <a class="contact-btn" href="https://discord.gg/ZprngSgpBy" target="_blank">Follow on Discord</a>
+                <a class="contact-btn" href="https://www.youtube.com/@0RYX-2/" target="_blank">Watch on YouTube</a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section id="photos">
     <h2>My Instagram photoshoots</h2>
     <div class="photo">
@@ -828,12 +1136,27 @@
         const btn = document.getElementById('themeToggleBtn');
         if (body.getAttribute('data-theme') === 'dark') {
             body.setAttribute('data-theme', 'light');
-            btn.textContent = 'Dark Mode';
+            btn.textContent = 'Dark';
         } else {
             body.setAttribute('data-theme', 'dark');
-            btn.textContent = 'Light Mode';
+            btn.textContent = 'Light';
         }
     }
+
+    // Highlight the nav link of the section currently in view
+    const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
+    const navSections = navLinks.map(l => document.querySelector(l.getAttribute('href')));
+
+    function updateActiveNav() {
+        let current = -1;
+        navSections.forEach((sec, i) => {
+            if (sec && sec.getBoundingClientRect().top <= 140) current = i;
+        });
+        navLinks.forEach((l, i) => l.classList.toggle('active', i === current));
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    updateActiveNav();
 
 
     const spheres = document.querySelectorAll('.gradient-sphere');
