@@ -220,7 +220,7 @@
             100% { box-shadow: 0 0 0 8px rgba(243, 167, 18, 0); }
         }
 
-
+        /* --- FLOATING NAV BAR (Windows 11 taskbar style) --- */
         .navbar {
             position: fixed;
             top: 14px;
@@ -660,7 +660,7 @@
         .status-badge {
             position: absolute;
             top: 14px;
-            left: 14px;
+            right: 14px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -698,10 +698,7 @@
             transition: transform .2s, border-color .2s;
         }
 
-        .abyss-shots div:hover {
-            transform: translateY(-3px);
-            border-color: var(--orange);
-        }
+
 
         .abyss-shots img {
             width: 100%;
@@ -879,6 +876,37 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* --- LIQUID GLASS (real refraction in Chromium browsers; others keep the blur above) --- */
+        .lg-on {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+            inset 0 0 18px rgba(255, 255, 255, 0.05),
+            0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar.lg-on {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.05));
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45),
+            inset 0 -2px 3px rgba(255, 255, 255, 0.22),
+            inset 0 0 14px rgba(255, 255, 255, 0.06),
+            0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] .navbar.lg-on {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9),
+            inset 0 -2px 3px rgba(255, 255, 255, 0.6),
+            0 10px 30px rgba(60, 20, 20, 0.15);
+        }
+
+        .navbar.lg-on .nav-link {
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="light"] .navbar.lg-on .nav-link {
+            text-shadow: none;
+        }
     </style>
 </head>
 <body data-theme="dark">
@@ -1029,35 +1057,34 @@
     </div>
 </section>
 
-<!-- ONGOING PROJECT: swap the placeholder images below for real Cavern’s Abyss screenshots when you have them -->
+<!-- ONGOING PROJECT -->
 <section id="abyss">
     <h2>Ongoing project</h2>
     <div class="abyss">
         <div class="abyss-media">
             <div class="abyss-main">
-                <img src="Rkve9H.png" alt="Cavern’s Abyss (placeholder)">
-                <span class="status-badge"><span class="dot"></span>In Development</span>
+                <img src="CA%20ss%20main.png" alt="Cavern’s Abyss (placeholder)">
             </div>
             <div class="abyss-shots">
-                <div><img src="NYyPiR.png" alt="Cavern’s Abyss screenshot 1 (placeholder)"></div>
-                <div><img src="ZiuBG2.png" alt="Cavern’s Abyss screenshot 2 (placeholder)"></div>
-                <div><img src="Highres%20ORYX.png" alt="Cavern’s Abyss screenshot 3 (placeholder)"></div>
+                <div><img src="CA%20SS%202.png" alt="Cavern’s Abyss screenshot 1 (placeholder)"></div>
+                <div><img src="CA%20SS%203.png" alt="Cavern’s Abyss screenshot 2 (placeholder)"></div>
+                <div><img src="CA%20SS%204.png" alt="Cavern’s Abyss screenshot 3 (placeholder)"></div>
             </div>
         </div>
 
         <div class="abyss-info">
             <div>
                 <div class="game-top-info">
-
+                    <span class="status-badge"><span class="dot"></span>In Development</span>
                 </div>
                 <h3>Cavern’s Abyss</h3>
                 <div class="game-tags">
                     <span class="tag">Puzzle</span>
                     <span class="tag">Horror</span>
                     <span class="tag">Exploration</span>
-                    <span class="tag">Single player</span>
+                    <span class="tag">Co-op Duo</span>
                 </div>
-                <p>You fall into a well and wake up deep underground. The only way out is through the cave, so find your way through the dark, solve its puzzles, and try to make it back to the surface in one piece.</p>
+                <p>Two people fall into a well and wake up deep underground. The only way out is through the cave, so find your way through the dark, solve its puzzles, and try to make it back to the surface.</p>
             </div>
 
             <ul class="abyss-features">
@@ -1066,10 +1093,6 @@
                 <li><strong>// Slow-burn horror</strong><span>The deeper you go, the less the cave feels like just a cave. ts shakespear stuff is cringe istg-</span></li>
             </ul>
 
-            <div class="abyss-actions">
-                <a class="contact-btn" href="https://discord.gg/ZprngSgpBy" target="_blank">Follow on Discord</a>
-                <a class="contact-btn" href="https://www.youtube.com/@0RYX-2/" target="_blank">Watch on YouTube</a>
-            </div>
         </div>
     </div>
 </section>
@@ -1117,7 +1140,6 @@
         </div>
     </div>
 </section>
-
 <section class="cta-section">
     <h2>Let's Work Together</h2>
     <p style="margin-bottom: 20px; color: var(--text); opacity: 0.8;">Have a game project in mind, need 3D assets, or interested in a photography shoot?</p>
@@ -1205,6 +1227,66 @@
 
         particlesContainer.appendChild(particle);
     }
+</script>
+<script>
+    // Liquid glass: SVG displacement map used as a backdrop-filter, so the page behind each glass
+    // surface is refracted live (bends at the edges like a thick lens). Chromium only (Chrome, Edge,
+    // Opera, Android Chrome). Safari/Firefox simply keep the normal blur from the CSS.
+    (function () {
+        if (!/Chrome\//.test(navigator.userAgent)) return;
+
+        const NS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('width', '0');
+        svg.setAttribute('height', '0');
+        svg.style.cssText = 'position:absolute;pointer-events:none';
+        const defs = document.createElementNS(NS, 'defs');
+        svg.appendChild(defs);
+        document.body.appendChild(svg);
+
+        const presets = [
+            // bezel = width of the refracting rim in px, scale = rim bend strength, blur = softness of the see-through middle
+            ['.navbar', {bezel: 14, scale: 62, blur: 3}]
+        ];
+
+        function build(el, o, id) {
+            const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+            if (!w || !h) return;
+            const bx = Math.min(0.5, o.bezel / w), by = Math.min(0.5, o.bezel / h);
+            const stops = (b, color) => [[0, 255], [0.25 * b, 170], [0.6 * b, 140], [b, 128],
+                [1 - b, 128], [1 - 0.6 * b, 116], [1 - 0.25 * b, 86], [1, 0]]
+                .map(([o, v]) => `<stop offset='${o.toFixed(4)}' stop-color='${color(v)}'/>`).join('');
+            const map =
+                `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><defs>` +
+                `<linearGradient id='x' x1='0' y1='0' x2='1' y2='0'>${stops(bx, v => `rgb(${v},0,0)`)}</linearGradient>` +
+                `<linearGradient id='y' x1='0' y1='0' x2='0' y2='1'>${stops(by, v => `rgb(0,${v},0)`)}</linearGradient>` +
+                `</defs>` +
+                `<rect width='${w}' height='${h}' fill='black'/>` +
+                `<rect width='${w}' height='${h}' fill='url(#x)'/>` +
+                `<rect width='${w}' height='${h}' fill='url(#y)' style='mix-blend-mode:screen'/>` +
+                `</svg>`;
+            const uri = 'data:image/svg+xml;utf8,' + encodeURIComponent(map);
+            const old = defs.querySelector('#' + id);
+            if (old) old.remove();
+            defs.insertAdjacentHTML('beforeend',
+                `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB">` +
+                `<feImage href="${uri}" x="0" y="0" width="${w}" height="${h}" result="map"/>` +
+                `<feDisplacementMap in="SourceGraphic" in2="map" scale="${o.scale}" xChannelSelector="R" yChannelSelector="G"/>` +
+                `</filter>`);
+            el.style.backdropFilter = `blur(${o.blur}px) url(#${id}) saturate(1.4)`;
+            el.classList.add('lg-on');
+        }
+
+        let n = 0;
+        const ro = new ResizeObserver(entries => entries.forEach(e => e.target._lg && build(e.target, e.target._lg.o, e.target._lg.id)));
+        presets.forEach(([selector, opts]) => {
+            document.querySelectorAll(selector).forEach(el => {
+                el._lg = {o: opts, id: 'lg-' + (n++)};
+                build(el, el._lg.o, el._lg.id);
+                ro.observe(el);
+            });
+        });
+    })();
 </script>
 </body>
 </html>
