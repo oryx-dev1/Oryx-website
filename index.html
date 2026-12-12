@@ -1,1292 +1,2056 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <link rel="icon" type="image/x-icon" href="oryx%20icon%20bw.ico">
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="oryx%20icon%20bw.ico">
     <title>Oryx Studios</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Handlee&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plaster&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Vujahday+Script&display=swap" rel="stylesheet">
 
     <style>
-        .handlee-regular {
-            font-family: "Handlee", cursive;
-            font-weight: 400;
-            font-style: normal;
-        }
-        .vujahday-script-regular {
-            font-family: "Vujahday Script", cursive;
-            font-weight: 400;
-            font-style: normal;
-        }
-
+        /* ==========================================================================
+           APPLE DESIGN TOKENS & THEME SYSTEM
+           ========================================================================== */
         :root {
-            --bg: #050505;
-            --card: rgba(41, 25, 25, 0.37);
-            --text: #f6f3f3;
-            --pink: #ffffff;
-            --orange: #F0CEA0;
-            --red: #7f1d1d;
-            --card-border: rgba(255, 255, 255, 0.12);
-            --badge-bg: rgba(255, 255, 255, 0.05);
-            --badge-border: rgba(255, 255, 255, 0.1);
-            --footer-text: #ffffff88;
-            --badge: #F3A712;
-            --grid-line: rgba(255, 255, 255, 0.03);
-            --flip-back-bg: rgba(255, 255, 255, 0.08);
-            --nav-bg: rgba(18, 12, 12, 0.7);
+            /* Typography */
+            --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+            /* Motion */
+            --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+            /* Dark Mode (Apple Pro Default) */
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0c;
+            --bg-surface: #161617;
+            --bg-surface-elevated: #1d1d1f;
+            --bg-surface-hover: #242426;
+            --bg-nav: rgba(22, 22, 23, 0.78);
+            --bg-pill: rgba(255, 255, 255, 0.08);
+            --bg-pill-hover: rgba(255, 255, 255, 0.14);
+
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+
+            --accent-btn: #0071e3;
+            --accent-btn-hover: #0077ed;
+            --accent-link: #2997ff;
+            --accent-amber: #ff9f0a;
+
+            --border-hairline: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+            --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+            --hero-gradient: linear-gradient(180deg, #ffffff 0%, #c8c8ce 100%);
+            --hero-spotlight: radial-gradient(ellipse 65% 50% at 50% 0%, rgba(255, 255, 255, 0.09) 0%, rgba(41, 151, 255, 0.05) 45%, transparent 75%);
+            --hero-scrim: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.65) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.32) 48%, rgba(0, 0, 0, 0.82) 88%, #000000 100%);
+            --hero-subtitle: #d2d2d7;
+            --hero-pill-bg: rgba(22, 22, 23, 0.56);
+            --hero-pill-border: rgba(255, 255, 255, 0.16);
+            --glass-back: rgba(22, 22, 24, 0.86);
         }
 
         [data-theme="light"] {
-            --bg: #f5ebeb;
-            --card: rgba(255, 255, 255, 0.45);
-            --text: #3b1e1e;
-            --pink: #2a0f0f;
-            --orange: #b85d19;
-            --red: #dc2626;
-            --card-border: rgba(255, 255, 255, 0.6);
-            --badge-bg: rgba(255, 255, 255, 0.4);
-            --badge-border: rgba(30, 41, 59, 0.12);
-            --badge: #5e4107;
-            --footer-text: #1e293b88;
-            --grid-line: rgba(0, 0, 0, 0.04);
-            --flip-back-bg: rgba(255, 255, 255, 0.6);
-            --nav-bg: rgba(255, 255, 255, 0.72);
+            /* Light Mode (Classic apple.com) */
+            --bg-primary: #ffffff;
+            --bg-secondary: #fbfbfd;
+            --bg-surface: #f5f5f7;
+            --bg-surface-elevated: #ffffff;
+            --bg-surface-hover: #ececef;
+            --bg-nav: rgba(251, 251, 253, 0.82);
+            --bg-pill: rgba(0, 0, 0, 0.05);
+            --bg-pill-hover: rgba(0, 0, 0, 0.09);
+
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #86868b;
+
+            --accent-btn: #0071e3;
+            --accent-btn-hover: #0077ed;
+            --accent-link: #0066cc;
+            --accent-amber: #d97706;
+
+            --border-hairline: rgba(0, 0, 0, 0.08);
+            --border-strong: rgba(0, 0, 0, 0.15);
+            --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.07);
+            --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.05);
+
+            --hero-gradient: linear-gradient(180deg, #1d1d1f 0%, #424245 100%);
+            --hero-spotlight: radial-gradient(ellipse 65% 50% at 50% 0%, rgba(0, 113, 227, 0.07) 0%, rgba(0, 0, 0, 0.02) 50%, transparent 75%);
+            --hero-scrim: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.62) 100%), linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.36) 48%, rgba(255, 255, 255, 0.86) 88%, #ffffff 100%);
+            --hero-subtitle: #3a3a3c;
+            --hero-pill-bg: rgba(255, 255, 255, 0.72);
+            --hero-pill-border: rgba(0, 0, 0, 0.1);
+            --glass-back: rgba(245, 245, 247, 0.92);
         }
 
-        * {
+        /* ==========================================================================
+           VIEW TRANSITIONS API — TOP-RIGHT TO BOTTOM-LEFT RADIAL THEME SWEEP
+           ========================================================================== */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) {
+            z-index: 1;
+        }
+
+        ::view-transition-new(root) {
+            z-index: 9999;
+        }
+
+        /* ==========================================================================
+           BASE RESET & TYPOGRAPHY
+           ========================================================================== */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         html {
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
         body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Atkinson Hyperlegible', sans-serif;
-            font-size: 1.15rem;
-            line-height: 1.45;
-            position: relative;
-            min-height: 100vh;
+            font-family: var(--font-apple);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 17px;
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
             overflow-x: hidden;
+            transition: background-color 0.4s var(--ease-apple), color 0.4s var(--ease-apple);
         }
 
-        h1, h2, h3, .logo {
-            font-family: "Handlee", cursive;
-            font-weight: 300;
-            letter-spacing: .03em;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        /* --- BACKGROUND STYLES --- */
-        .gradient-background {
-            position: absolute;
-            top: 0;
-            left: 0;
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
             width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-            background-color: var(--bg);
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
-        .gradient-sphere {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(75px);
-            will-change: transform;
-        }
-
-        .sphere-1 {
-            width: 45vw;
-            height: 45vw;
-            background: linear-gradient(40deg, rgba(255, 0, 128, 0.4), rgba(255, 102, 0, 0.22));
-            top: -5%;
-            left: -10%;
-
-        }
-
-        .sphere-2 {
-            width: 50vw;
-            height: 50vw;
-            background: linear-gradient(240deg, rgba(72, 0, 255, 0.4), rgba(0, 183, 255, 0.22));
-            top: 20%;
-            right: -10%;
-
-        }
-
-        .sphere-3 {
-            width: 38vw;
-            height: 38vw;
-            background: linear-gradient(120deg, rgba(133, 89, 255, 0.35), rgba(98, 216, 249, 0.2));
-            top: 45%;
-            left: 20%;
-
-        }
-
-        .glow {
-            position: absolute;
-            width: 50vw;
-            height: 50vh;
-            background: radial-gradient(circle, rgba(72, 0, 255, 0.15), transparent 70%);
-            top: 35%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 2;
-            animation: pulse 8s infinite alternate;
-            filter: blur(40px);
-        }
-
-        .grid-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: 40px 40px;
-            background-image:
-                    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            z-index: 2;
-        }
-
-        .noise-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.035;
-            z-index: 5;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        .particles-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            background: currentColor;
-            border-radius: 50%;
-            opacity: 0;
-            pointer-events: none;
-            animation: floatParticle 8s ease-in-out infinite;
-        }
-
-        @keyframes float-1 {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(8%, 8%) scale(1.08); }
-        }
-
-        @keyframes float-2 {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(-8%, -5%) scale(1.1); }
-        }
-
-        @keyframes float-3 {
-            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-            100% { transform: translate(-5%, 8%) scale(1.05); opacity: 0.6; }
-        }
-
-        @keyframes pulse {
-            0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
-            100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
-        }
-
-        @keyframes floatParticle {
-            0% { transform: translateY(0) scale(0.8); opacity: 0; }
-            50% { opacity: 0.5; }
-            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
-        }
-
-        @keyframes statusPulse {
-            0% { box-shadow: 0 0 0 0 rgba(243, 167, 18, 0.6); }
-            100% { box-shadow: 0 0 0 8px rgba(243, 167, 18, 0); }
-        }
-
-        /* --- FLOATING NAV BAR (Windows 11 taskbar style) --- */
-        .navbar {
+        /* ==========================================================================
+           GLOBAL STICKY APPLE HEADER (48px)
+           ========================================================================== */
+        .global-nav {
             position: fixed;
-            top: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 100;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            z-index: 1000;
+            background: var(--bg-nav);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-hairline);
+            transition: background-color 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple);
+        }
+
+        .nav-inner {
+            height: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
             display: flex;
             align-items: center;
-            gap: 4px;
-            padding: 7px 12px;
-            border-radius: 22px;
-            background: var(--nav-bg);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
-            max-width: calc(100vw - 16px);
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--text-primary);
+            transition: opacity 0.25s var(--ease-apple);
+        }
+
+        .nav-brand:hover {
+            opacity: 0.78;
+        }
+
+        .nav-logo-wrap {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-strong);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-logo-fallback {
+            display: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .nav-logo-wrap.is-fallback img {
+            display: none;
+        }
+
+        .nav-logo-wrap.is-fallback .nav-logo-fallback {
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
         }
 
         .nav-link {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--text-secondary);
             position: relative;
-            min-width: 88px;
-            padding: 9px 12px;
-            border: none;
-            border-radius: 12px;
-            background: transparent;
-            color: var(--text);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            text-align: center;
-            text-decoration: none;
-            white-space: nowrap;
-            cursor: pointer;
+            padding: 6px 0;
+            transition: color 0.25s var(--ease-apple);
         }
 
-        .nav-link:hover {
-            background: var(--badge-bg);
-            color: var(--orange);
-        }
-
+        .nav-link:hover,
         .nav-link.active {
-            color: var(--orange);
+            color: var(--text-primary);
         }
 
         .nav-link.active::after {
             content: "";
             position: absolute;
-            left: 50%;
-            bottom: 2px;
-            width: 16px;
-            height: 3px;
-            border-radius: 3px;
-            background: var(--orange);
-            transform: translateX(-50%);
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1.5px;
+            background: var(--text-primary);
+            border-radius: 2px;
         }
 
-        .nav-logo {
-            width: 48px;
-            height: 48px;
-            margin: 0 10px;
-            flex: none;
-            border-radius: 50%;
-            overflow: hidden;
-            display: block;
-            border: 1px solid var(--card-border);
-            transition: transform .2s, border-color .3s, box-shadow .3s;
-        }
-
-        .nav-logo:hover {
-            transform: translateY(-2px) scale(1.06);
-            border-color: var(--orange);
-            box-shadow: 0 0 15px rgba(255, 154, 31, 0.3);
-        }
-
-        .nav-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .hero {
-            position: relative;
-            overflow: hidden;
-            min-height: 400px;
-            padding: 120px 7vw 60px;
-            background: transparent;
+        .nav-actions {
             display: flex;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
-
         }
 
-        .hero .shape {
-            position: absolute;
-            right: -20%;
-            top: -360px;
-            object-fit: contain;
-            aspect-ratio: 1;
-            opacity: 5%;
-        }
-
-        .hero-text {
-            z-index: 1;
-            max-width: 700px;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(2rem, 5vw, 3.4rem);
-            line-height: 1;
-            margin-bottom: 28px;
-        }
-        .avatar{width:250px;height:340px;max-width: 100%;flex:none;display:grid;
-            color:#ffffff66;text-align:right;font-size:.95rem;z-index:1;margin-top: 9%; margin-left: auto}
-        .avatar img{width:100%;height:100%;object-fit:cover}
-
-        .socials {
-            display: flex;
-            gap: 16px;
+        .theme-toggle {
+            display: inline-flex;
             align-items: center;
-        }
-
-        .socials a {
-            width: 52px;
-            height: 52px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            background: var(--card);
-            position: relative;
-            border: 1px solid var(--card-border);
-            transition: transform .2s, border-color .3s, box-shadow .3s;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        .socials a:hover {
-            transform: translateY(-4px) scale(1.05);
-            border-color: var(--orange);
-            box-shadow: 0 0 15px rgba(255, 154, 31, 0.3);
-        }
-
-        .socials svg {
-            width: 28px;
+            gap: 6px;
             height: 28px;
-            fill: var(--text);
+            padding: 0 11px;
+            border-radius: 980px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            transition: background-color 0.25s var(--ease-apple), transform 0.2s var(--ease-apple);
         }
 
-        section {
-            padding: 30px 5vw;
-            scroll-margin-top: 90px;
+        .theme-toggle:hover {
+            background: var(--bg-pill-hover);
         }
 
-        h2 {
-            font-size: clamp(2.6rem, 5vw, 3.8rem);
-            text-align: center;
-            color: var(--pink);
-            margin-bottom: 28px;
+        .theme-toggle:active {
+            transform: scale(0.96);
         }
 
-        .about {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 40px;
+        .theme-toggle svg {
+            width: 13px;
+            height: 13px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: background-color 0.2s var(--ease-apple);
         }
 
-        .about p + p {
-            margin-top: 1.4em;
+        .mobile-menu-btn:hover {
+            background: var(--bg-pill);
         }
 
-        .mascot {
+        .mobile-menu-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            background: var(--bg-nav);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-bottom: 1px solid var(--border-hairline);
+            padding: 16px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-10px);
+            transition: opacity 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+        }
+
+        .mobile-drawer.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .mobile-drawer a {
+            padding: 12px 8px;
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .mobile-drawer a:last-child {
+            border-bottom: none;
+        }
+
+        /* ==========================================================================
+           HERO SECTION (APPLE KEYNOTE STYLE + SIDEWAYS BACKGROUND IMAGES)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            padding: 164px 24px 120px;
             text-align: center;
-            font-family: 'JetBrains Mono Medium', sans-serif;
+            overflow: hidden;
+            background: var(--hero-spotlight), var(--bg-primary);
         }
 
-        .mascot .pic {
-            width: 110px;
-            height: 110px;
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vh;
+            height: 100vw;
+            max-width: none;
+            object-fit: cover;
+            object-position: center;
+            transform: translate(-50%, -50%) rotate(90deg);
+            transition: opacity 0.4s var(--ease-apple);
+        }
+
+        .hero-bg-img--dark {
+            opacity: 1;
+        }
+
+        .hero-bg-img--light {
+            opacity: 0;
+        }
+
+        [data-theme="light"] .hero-bg-img--dark {
+            opacity: 0;
+        }
+
+        [data-theme="light"] .hero-bg-img--light {
+            opacity: 1;
+        }
+
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: var(--hero-scrim);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-link);
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -0.042em;
+            background: var(--hero-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+            font-weight: 500;
+            line-height: 1.3;
+            letter-spacing: -0.025em;
+            color: var(--hero-subtitle);
+            max-width: 600px;
+            margin-bottom: 36px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+
+        .btn-apple-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 980px;
+            background: var(--accent-btn);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            transition: background-color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+        }
+
+        .btn-apple-primary:hover {
+            background: var(--accent-btn-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-apple-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-apple-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--accent-link);
+            letter-spacing: -0.015em;
+            transition: opacity 0.2s var(--ease-apple);
+        }
+
+        .btn-apple-link:hover {
+            text-underline-offset: 4px;
+        }
+
+        .btn-apple-link .chevron {
+            display: inline-block;
+            transition: transform 0.25s var(--ease-apple);
+        }
+
+        .btn-apple-link:hover .chevron {
+            transform: translateX(3px);
+        }
+
+        .btn-apple-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 980px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            transition: background-color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+        }
+
+        .btn-apple-secondary:hover {
+            background: var(--bg-pill-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Minimalist Translucent Social Pill Bar */
+        .social-pill-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px;
+            border-radius: 980px;
+            background: var(--hero-pill-bg);
+            border: 1px solid var(--hero-pill-border);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        .social-pill-bar a {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: grid;
             place-items: center;
-            font-size: .75rem;
-            color: var(--footer-text);
-            overflow: hidden;
+            color: var(--text-secondary);
+            transition: background-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
         }
 
-        .mascot .pic img {
+        .social-pill-bar a:hover {
+            background: var(--bg-pill-hover);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .social-pill-bar svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+
+        /* ==========================================================================
+           SHARED SECTION STRUCTURE
+           ========================================================================== */
+        .section {
+            padding: 108px 0;
+            scroll-margin-top: 48px;
+            position: relative;
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 56px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4.5vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 19px;
+            font-weight: 400;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           ABOUT SECTION — APPLE BENTO GRID
+           ========================================================================== */
+        .bento-about {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr 1.1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .bento-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 28px;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.45s var(--ease-apple), box-shadow 0.45s var(--ease-apple), border-color 0.35s var(--ease-apple);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-strong);
+        }
+
+        .bento-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 16px;
+        }
+
+        .bento-card p {
+            font-size: 17px;
+            line-height: 1.55;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .bento-card p + p {
+            margin-top: 16px;
+            color: var(--text-secondary);
+        }
+
+        .brand-showcase-card {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+        }
+
+        .brand-avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-primary);
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .brand-avatar img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .mascot .logo {
-            font-size: 3rem;
-            color: var(--pink);
-            line-height: 1;
-            margin-top: 10px;
-            font-family: "Vujahday Script", sans-serif;
-            text-align: center;
-            transform: translate(-10px, 0px);
+        .brand-avatar-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2c2c2e 0%, #161617 100%);
+            color: #f5f5f7;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
         }
 
-        .skill {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 40px 30px 22px;
-            text-align: left;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-            position: relative;
+        .brand-avatar.is-fallback img {
+            display: none;
         }
 
-        .skill h3 {
-            font-size: 2rem;
-            color: var(--pink);
-            margin: 12px 0 16px 0;
+        .brand-avatar.is-fallback .brand-avatar-fallback {
+            display: flex;
         }
 
-        .skill p {
-            color: var(--text);
-            opacity: 0.85;
-            font-size: 1.05rem;
-            line-height: 1.5;
+        .brand-wordmark {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--text-primary);
+            margin-bottom: 16px;
         }
 
-        .tools-list {
+        .meta-pills {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 8px;
-            margin-top: 18px;
         }
 
-        .tool-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            padding: 4px 10px;
-            background: var(--badge-bg);
-            border: 1px solid var(--badge-border);
-            border-radius: 20px;
-            color: var(--orange);
+        .meta-pill {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-pill);
+            border: 1px solid var(--border-hairline);
+            padding: 5px 12px;
+            border-radius: 980px;
         }
 
-        .games {
+        /* ==========================================================================
+           RECENT GAMES — 3-COLUMN SHOWCASE WITH SILKY 3D FLIP
+           ========================================================================== */
+        .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding-bottom: 30px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
 
-        .game {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
+        .game-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 28px;
             padding: 24px;
-            text-decoration: none;
-            color: inherit;
-            transition: transform .2s, box-shadow .2s, border-color .2s;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.45s var(--ease-apple), box-shadow 0.45s var(--ease-apple), border-color 0.35s var(--ease-apple);
         }
 
-        .game:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-            border-color: var(--orange);
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-strong);
         }
 
-        .game-top-info {
+        .game-meta-top {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            justify-content: space-between;
+            margin-bottom: 14px;
         }
 
+        .platform-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        .flip-indicator {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 3D Flip Card */
         .flip-card {
-            background-color: transparent;
-            aspect-ratio: 4/3;
-            perspective: 1000px;
+            aspect-ratio: 4 / 3;
+            perspective: 1200px;
             cursor: pointer;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .flip-card-inner {
             position: relative;
             width: 100%;
             height: 100%;
-            text-align: center;
-            transition: transform 0.6s;
             transform-style: preserve-3d;
+            transition: transform 0.72s var(--ease-spring);
         }
 
         .flip-card.flipped .flip-card-inner {
             transform: rotateY(180deg);
         }
 
-        .flip-card-front, .flip-card-back {
+        .flip-card-front,
+        .flip-card-back {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 12px;
+            inset: 0;
+            border-radius: 18px;
             overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border: 1px solid var(--border-hairline);
         }
 
         .flip-card-front {
-            background: rgba(0, 0, 0, 0.2);
+            background: var(--bg-surface-elevated);
         }
 
         .flip-card-front img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.6s var(--ease-apple);
         }
 
-        .flip-card-back {
-            background: var(--flip-back-bg);
-            border: 1px solid var(--badge-border);
-            color: var(--text);
-            transform: rotateY(180deg);
-            display: flex;
+        .flip-card:hover .flip-card-front img {
+            transform: scale(1.03);
+        }
+
+        /* Tasteful Fallback Artworks when local images aren't loaded */
+        .art-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            padding: 16px;
-            box-sizing: border-box;
+            justify-content: center;
+            gap: 10px;
             text-align: center;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            position: relative;
         }
 
-        .flip-card-back p {
-            font-size: 0.9rem;
-            line-height: 1.4;
+        .flip-card-front.is-fallback img,
+        .abyss-stage.is-fallback img,
+        .abyss-thumb.is-fallback img {
+            display: none;
+        }
+
+        .flip-card-front.is-fallback .art-fallback,
+        .abyss-stage.is-fallback .art-fallback,
+        .abyss-thumb.is-fallback .art-fallback {
+            display: flex;
+        }
+
+        .art-fallback-zapin {
+            background: radial-gradient(circle at 50% 35%, rgba(255, 184, 0, 0.35) 0%, #1c1914 68%, #0e0d0b 100%);
+            color: #ffd166;
+        }
+
+        .art-fallback-liminal {
+            background: linear-gradient(180deg, #2c2c30 0%, #17171a 52%, #0c0c0e 100%);
+            color: #d1d1d6;
+        }
+
+        .art-fallback-dataship {
+            background: radial-gradient(circle at 50% 30%, rgba(41, 151, 255, 0.32) 0%, #0d192b 65%, #070b14 100%);
+            color: #64d2ff;
+        }
+
+        .art-fallback-abyss {
+            background: radial-gradient(circle at 50% 25%, rgba(255, 159, 10, 0.14) 0%, #141418 55%, #070709 100%);
+            color: #c7c7cc;
+        }
+
+        .art-fallback svg {
+            width: 42px;
+            height: 42px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.4;
             opacity: 0.9;
         }
 
+        .art-fallback span {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: var(--glass-back);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .flip-card-back p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
         .flip-hint {
-            font-size: 0.75rem;
-            color: var(--orange);
-            margin-top: 8px;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent-link);
+            letter-spacing: -0.01em;
         }
 
-        .game h3 {
-            font-size: 2rem;
-            color: var(--pink);
-            margin-bottom: 8px;
+        .game-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.028em;
+            color: var(--text-primary);
+            margin-bottom: 12px;
         }
 
-        .game-tags {
+        .tag-row {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
-        .tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            background: var(--badge-bg);
-            border: 1px solid var(--badge-border);
-            border-radius: 4px;
-            color: var(--badge);
+        .tag-pill {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-pill);
+            border: 1px solid var(--border-hairline);
+            padding: 4px 10px;
+            border-radius: 980px;
         }
 
-        .play-btn {
-            display: block;
-            text-align: center;
-            padding: 10px;
-            background: var(--red);
-            color: #fff;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: background 0.2s;
+        .game-play-btn {
+            width: 100%;
+            padding: 11px 20px;
+            font-size: 15px;
         }
 
-        .play-btn:hover {
-            background: #991b1b;
-        }
-
-        /* --- CAVERN'S ABYSS SECTION --- */
-        .abyss {
+        /* ==========================================================================
+           FLAGSHIP PRO SHOWCASE — CAVERN'S ABYSS
+           ========================================================================== */
+        .pro-showcase {
+            background: #0d0d0f;
+            color: #f5f5f7;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 30px;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 24px;
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: start;
         }
 
-        .abyss-media {
+        .abyss-gallery {
             display: flex;
             flex-direction: column;
             gap: 14px;
-            min-width: 0;
         }
 
-        .abyss-main {
+        .abyss-stage {
             position: relative;
-            aspect-ratio: 16/10;
-            border-radius: 12px;
+            aspect-ratio: 16 / 10;
+            border-radius: 20px;
             overflow: hidden;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--badge-border);
+            background: #070709;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .abyss-main img {
+        .abyss-stage img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block;
+            transition: opacity 0.35s var(--ease-apple), transform 0.5s var(--ease-apple);
         }
 
-        .status-badge {
-            position: absolute;
-            top: 14px;
-            right: 14px;
+        .abyss-stage.swapping img {
+            opacity: 0.35;
+            transform: scale(1.015);
+        }
+
+        .abyss-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .abyss-thumb {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #161618;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            padding: 0;
+            transition: border-color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple), opacity 0.25s var(--ease-apple);
+            opacity: 0.65;
+        }
+
+        .abyss-thumb:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        .abyss-thumb.active {
+            opacity: 1;
+            border-color: #2997ff;
+            box-shadow: 0 0 0 2px rgba(41, 151, 255, 0.25);
+        }
+
+        .abyss-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .abyss-thumb .art-fallback svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .abyss-thumb .art-fallback span {
+            font-size: 9px;
+        }
+
+        .abyss-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 12px;
-            border-radius: 20px;
-            background: var(--nav-bg);
-            border: 1px solid var(--badge-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--orange);
+            width: fit-content;
+            padding: 6px 14px;
+            border-radius: 980px;
+            background: rgba(255, 159, 10, 0.12);
+            border: 1px solid rgba(255, 159, 10, 0.28);
+            color: #ffb340;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
         }
 
-        .status-badge .dot {
-            width: 8px;
-            height: 8px;
+        .status-dot {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: var(--badge);
-            animation: statusPulse 1.6s infinite;
+            background: #ff9f0a;
+            animation: applePulse 2s infinite;
         }
 
-        .abyss-shots {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+        @keyframes applePulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 159, 10, 0.65); }
+            70% { box-shadow: 0 0 0 7px rgba(255, 159, 10, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 159, 10, 0); }
         }
 
-        .abyss-shots div {
-            aspect-ratio: 16/10;
-            border-radius: 10px;
-            overflow: hidden;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--badge-border);
-            transition: transform .2s, border-color .2s;
+        .abyss-title {
+            font-size: clamp(2rem, 3.6vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            color: #f5f5f7;
+            margin-top: 12px;
+            margin-bottom: 14px;
         }
 
-
-
-        .abyss-shots img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .pro-showcase .tag-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: #a1a1a6;
         }
 
-        .abyss-info {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            min-width: 0;
-        }
-
-        .abyss-info h3 {
-            font-size: 2.6rem;
-            color: var(--pink);
-            line-height: 1.05;
-            margin-bottom: 10px;
-        }
-
-        .abyss-info > div > p {
-            opacity: 0.85;
-            font-size: 1.05rem;
-            line-height: 1.5;
-            margin-top: 6px;
+        .abyss-desc {
+            font-size: 16px;
+            line-height: 1.58;
+            color: #a1a1a6;
         }
 
         .abyss-features {
+            list-style: none;
             display: grid;
             gap: 12px;
-            list-style: none;
         }
 
-        .abyss-features li {
-            padding: 14px 16px;
-            border-radius: 12px;
-            background: var(--badge-bg);
-            border: 1px solid var(--badge-border);
+        .abyss-feature-tile {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 16px 18px;
+            transition: background-color 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple);
         }
 
-        .abyss-features strong {
+        .abyss-feature-tile:hover {
+            background: rgba(255, 255, 255, 0.065);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .abyss-feature-tile strong {
             display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--orange);
+            font-size: 14px;
+            font-weight: 600;
+            color: #f5f5f7;
+            letter-spacing: -0.01em;
             margin-bottom: 4px;
         }
 
-        .abyss-features span {
-            font-size: 0.98rem;
-            opacity: 0.85;
+        .abyss-feature-tile span {
+            display: block;
+            font-size: 14px;
+            line-height: 1.48;
+            color: #86868b;
         }
 
-        .abyss-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        /* ==========================================================================
+           INSTAGRAM PHOTOSHOOTS GALLERY
+           ========================================================================== */
+        .gallery-frame {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 28px;
+            padding: 28px;
+            overflow: hidden;
+        }
+
+        .gallery-footer {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 12px;
         }
 
-        .abyss-actions .contact-btn {
-            justify-content: center;
+        .gallery-footer span {
+            font-size: 14px;
+            color: var(--text-secondary);
         }
 
-        .insta-container {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 24px;
-            cursor: default !important;
-            transform: none !important;
-            box-shadow: none !important;
+        /* ==========================================================================
+           SKILL SET — 3-COLUMN APPLE BENTO
+           ========================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
 
-        .cta-section {
-            text-align: center;
-            padding: 50px 5vw;
+        .skill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-hairline);
+            display: grid;
+            place-items: center;
+            color: var(--accent-link);
+            margin-bottom: 20px;
         }
 
-        .contact-buttons-wrapper {
+        .skill-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .skill-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .skill-desc {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .skill-tools {
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        /* ==========================================================================
+           CLOSING CTA & APPLE FOOTER
+           ========================================================================== */
+        .cta-section {
+            padding: 120px 24px;
+            text-align: center;
+        }
+
+        .cta-inner {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            align-items: center;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 20px;
+            gap: 14px;
+            margin-top: 32px;
         }
 
-        .contact-btn {
-            display: inline-flex;
+        .site-footer {
+            border-top: 1px solid var(--border-hairline);
+            background: var(--bg-secondary);
+            padding: 28px 24px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            background: var(--card);
-            color: var(--text);
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            border: 1px solid var(--card-border);
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
-        .contact-btn:hover {
-            transform: translateY(-3px);
-            border-color: var(--orange);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        .footer-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: var(--footer-text);
-            font-size: .95rem;
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.2s var(--ease-apple);
         }
 
-        @media(max-width:850px) {
-            .about {
+        .footer-links a:hover {
+            color: var(--text-primary);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ==========================================================================
+           SCROLL REVEAL ANIMATIONS
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s var(--ease-apple), transform 0.8s var(--ease-apple);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.08s; }
+        .reveal-delay-2 { transition-delay: 0.16s; }
+
+        /* ==========================================================================
+           RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 980px) {
+            .bento-about {
                 grid-template-columns: 1fr;
-                text-align: center;
             }
 
-            .mascot {
+            .brand-showcase-card {
                 order: -1;
             }
 
-            .hero {
-                justify-content: center;
-                text-align: center;
+            .games-grid,
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .socials {
-                justify-content: center;
-            }
-
-            .abyss {
+            .pro-showcase {
                 grid-template-columns: 1fr;
+                padding: 28px;
+                gap: 28px;
             }
         }
 
-        @media(max-width:640px) {
-            .navbar {
-                top: 8px;
-                padding: 5px 6px;
-                gap: 0;
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
             }
 
-            .nav-link {
-                min-width: 0;
-                padding: 8px 6px;
-                font-size: 0.64rem;
-            }
-
-            .nav-logo {
-                width: 38px;
-                height: 38px;
-                margin: 0 4px;
+            .mobile-menu-btn {
+                display: inline-flex;
             }
 
             .hero {
-                padding-top: 100px;
+                padding: 132px 20px 88px;
             }
 
-            .abyss {
-                padding: 16px;
+            .section {
+                padding: 76px 0;
             }
 
-            .abyss-actions {
+            .games-grid,
+            .skills-grid {
                 grid-template-columns: 1fr;
             }
-        }
 
-        /* --- LIQUID GLASS (real refraction in Chromium browsers; others keep the blur above) --- */
-        .lg-on {
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35),
-            inset 0 -1px 1px rgba(255, 255, 255, 0.1),
-            inset 0 0 18px rgba(255, 255, 255, 0.05),
-            0 8px 30px rgba(0, 0, 0, 0.25);
-        }
+            .pro-showcase {
+                padding: 20px;
+                border-radius: 24px;
+            }
 
-        .navbar.lg-on {
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.05));
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45),
-            inset 0 -2px 3px rgba(255, 255, 255, 0.22),
-            inset 0 0 14px rgba(255, 255, 255, 0.06),
-            0 10px 30px rgba(0, 0, 0, 0.3);
-        }
+            .bento-card,
+            .game-card,
+            .gallery-frame {
+                border-radius: 24px;
+                padding: 24px 20px;
+            }
 
-        [data-theme="light"] .navbar.lg-on {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9),
-            inset 0 -2px 3px rgba(255, 255, 255, 0.6),
-            0 10px 30px rgba(60, 20, 20, 0.15);
-        }
-
-        .navbar.lg-on .nav-link {
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
-        }
-
-        [data-theme="light"] .navbar.lg-on .nav-link {
-            text-shadow: none;
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
-<body data-theme="dark">
+<body>
 
+    <!-- ======================================================================
+         GLOBAL STICKY APPLE HEADER
+         ====================================================================== -->
+    <header class="global-nav">
+        <div class="nav-inner">
+            <a href="#top" class="nav-brand" aria-label="Oryx Studios Home">
+                <span class="nav-logo-wrap" id="navLogoWrap">
+                    <img src="Highres%20ORYX.png" alt="Oryx Studios" onerror="this.parentElement.classList.add('is-fallback')">
+                    <span class="nav-logo-fallback">OX</span>
+                </span>
+                <span>Oryx Studios</span>
+            </a>
 
-<div class="gradient-background" id="gradBg">
-    <div class="gradient-sphere sphere-1"></div>
-    <div class="gradient-sphere sphere-2"></div>
-    <div class="gradient-sphere sphere-3"></div>
-    <div class="glow"></div>
-    <div class="grid-overlay"></div>
-    <div class="noise-overlay"></div>
-    <div class="particles-container" id="particles-container"></div>
-</div>
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#games">Games</a>
+                <a class="nav-link" href="#abyss">Abyss</a>
+                <a class="nav-link" href="#photos">Photos</a>
+                <a class="nav-link" href="#Skills">Skills</a>
+            </nav>
 
-<!-- Floating centered nav: 3 links | logo | 2 links + theme toggle -->
-<nav class="navbar" aria-label="Main navigation">
-    <a class="nav-link" href="#about">About</a>
-    <a class="nav-link" href="#games">Games</a>
-    <a class="nav-link" href="#abyss">Abyss</a>
-    <a class="nav-logo" href="#top" aria-label="Back to top" title="Oryx Studios"><img src="Highres%20ORYX.png" alt="Oryx logo"></a>
-    <a class="nav-link" href="#photos">Photos</a>
-    <a class="nav-link" href="#Skills">Skills</a>
-    <button class="nav-link" id="themeToggleBtn" onclick="toggleTheme()">Light</button>
-</nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Toggle Light or Dark mode">
+                    <svg id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="themeLabel">Light</span>
+                </button>
 
-<header class="hero" id="top">
-    <div class="shape"><img src="ORYX11%20BW%20INV.png" alt="Oryx"></div>
-    <div class="hero-text">
-        <h1>Hey! I'm Oryx, a self-taught game developer from Oman</h1>
-        <nav class="socials">
-            <a href="https://discord.gg/ZprngSgpBy" target="_blank" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-6.4 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l.8-1.3-1.2-.6.3-.2a14 14 0 0 0 11.6 0l.3.2-1.200.6.8 1.300a19.800 19.800 0 0 0 6-3c.4-5.200-.7-9.700-3.400-13.600ZM8.500 15.300c-1.100 0-2-1-2-2.200s.9-2.200 2-2.200 2 1 2 2.200-.9 2.200-2 2.200Zm7 0c-1.100 0-2-1-2-2.200s.9-2.200 2-2.200 2 1 2 2.200-.9 2.200-2 2.200Z"/></svg></a>
-            <a href="https://www.youtube.com/@0RYX-2/" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9 .5 12 .5 12s0 3 .5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.800.5-4.800.5-4.800s0-3-.5-4.800ZM9.800 15.200V8.800l5.700 3.200-5.700 3.200Z"/></svg></a>
-            <a href="https://oryx-studios.itch.io/" target="_blank" aria-label="itch.io" title="itch.io"><svg viewBox="0 0 24 24"><path d="M3.500 2 1 6v1.300c0 1.100 1 2.100 2.200 2.100 1.200 0 2.200-.9 2.200-2.100 0 1.100 1 2.100 2.300 2.100 1.200 0 2.200-.9 2.200-2.100 0 1.100 1 2.100 2.300 2.300s2.200-.9 2.200-2.100c0 1.100 1 2.100 2.200 2.100 1.200 0 2.300-.9 2.300-2.100V6l-2.500-4H3.500ZM4.600 11v8.500c0 1.400.2 2.400 2.200 2.500h10.400c2-.1 2.200-1.100 2.200-2.500V11a3.700 3.700 0 0 1-2.500-1 3.700 3.700 0 0 1-2.900 1 3.700 3.700 0 0 1-2.800-1 3.700 3.700 0 0 1-2.800 1 3.700 3.700 0 0 1-2.800-1 3.800 3.800 0 0 1-2.600 1Zm5 2h4.800v1.800h-1.500v3.200h-1.800v-3.200H9.600V13Z"/></svg></a>
-            <a href="https://www.instagram.com/oryx_dev/" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Zm5.200-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200Z"/></svg></a>
-        </nav>
-    </div>
-    <div class="avatar"><img src="exp%20point%20png.png" alt="Oryx"></div>
-</header>
-
-<section id="about">
-    <h2>A little about me</h2>
-    <div class="about">
-        <div>
-            <p><br>Hello! I'm an 18-year-old from Oman. When I was a kid I taught myself how to make games, do photography, and make short YouTube videos.</p>
-            <p>I like a lot of things, such as gaming, adventures, and being productive.</p>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8"></line>
+                        <line x1="4" y1="16" x2="20" y2="16"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
-        <div class="mascot">
-            <div class="pic"><img src="Highres%20ORYX.png" alt="Oryx"></div>
-            <div class="logo">ORYX</div>
-        </div>
-        <div>
-            <p>I'm currently studying at Sultan Qaboos University (SQU) in the economics field. It's my freshman year, so I'm pretty new.</p>
-            <p>I plan to make money from selling games or game assets, or by doing photography as a freelancer.</p>
-        </div>
-    </div>
-</section>
+    </header>
 
-<section id="games">
-    <h2>My recent games</h2>
-    <div class="games">
-        <div class="game">
-            <div>
-                <div class="game-top-info">
-                    <span style="font-size: 0.8rem; opacity: 0.6;">Itch.io</span>
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+        <a href="#about">About</a>
+        <a href="#games">Games</a>
+        <a href="#abyss">Abyss</a>
+        <a href="#photos">Photos</a>
+        <a href="#Skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+        <!-- ==================================================================
+             HERO SECTION
+             ================================================================== -->
+        <section class="hero" id="top">
+            <div class="hero-bg" aria-hidden="true">
+                <img
+                    class="hero-bg-img hero-bg-img--dark"
+                    src="https://cdn.cosmos.so/151184ca-bb2b-4bf5-9dfe-926308fc40e6?format=webp"
+                    alt=""
+                >
+                <img
+                    class="hero-bg-img hero-bg-img--light"
+                    src="https://cdn.cosmos.so/01a1e258-3e15-73c8-96d7-98f594aabade?format=webp"
+                    alt=""
+                >
+            </div>
+            <div class="hero-scrim" aria-hidden="true"></div>
+
+            <div class="hero-inner reveal is-visible">
+                <p class="eyebrow">ORYX STUDIOS</p>
+                <h1 class="hero-title">Hey! I’m Oryx.</h1>
+                <p class="hero-subtitle">A self-taught game developer from Oman.</p>
+
+                <div class="hero-ctas">
+                    <a href="#games" class="btn-apple-primary">Explore Games</a>
+                    <a href="#contact" class="btn-apple-link">Get in touch <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
                 </div>
 
-                <!-- 3D Flip Card -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <img src="ZiuBG2.png" alt="Zapin Bulbz">
+                <div class="social-pill-bar" aria-label="Social Links">
+                    <a href="https://discord.gg/ZprngSgpBy" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+                        <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-6.4 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l.8-1.3-1.2-.6.3-.2a14 14 0 0 0 11.6 0l.3.2-1.2.6.8 1.3a19.8 19.8 0 0 0 6-3c.4-5.2-.7-9.7-3.4-13.6ZM8.5 15.3c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@0RYX-2/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9 .5 12 .5 12s0 3 .5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8ZM9.8 15.2V8.8l5.7 3.2-5.7 3.2Z"/></svg>
+                    </a>
+                    <a href="https://oryx-studios.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io" title="itch.io">
+                        <svg viewBox="0 0 24 24"><path d="M3.5 2 1 6v1.3c0 1.1 1 2.1 2.2 2.1 1.2 0 2.2-.9 2.2-2.1 0 1.1 1 2.1 2.3 2.1 1.2 0 2.2-.9 2.2-2.1 0 1.1 1 2.1 2.3 2.3s2.2-.9 2.2-2.1c0 1.1 1 2.1 2.2 2.1 1.2 0 2.3-.9 2.3-2.1V6l-2.5-4H3.5ZM4.6 11v8.5c0 1.4.2 2.4 2.2 2.5h10.4c2-.1 2.2-1.1 2.2-2.5V11a3.7 3.7 0 0 1-2.5-1 3.7 3.7 0 0 1-2.9 1 3.7 3.7 0 0 1-2.8-1 3.7 3.7 0 0 1-2.8 1 3.7 3.7 0 0 1-2.8-1 3.8 3.8 0 0 1-2.6 1Zm5 2h4.8v1.8h-1.5V18h-1.8v-3.2H9.6V13Z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/oryx_dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.2-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ABOUT SECTION (APPLE BENTO GRID)
+             ================================================================== -->
+        <section class="section section-alt" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <!-- <p class="eyebrow">ABOUT</p> -->
+                    <h2 class="section-title">A little about me.</h2>
+                </div>
+
+                <div class="bento-about">
+                    <!-- Card 1: Origins -->
+                    <article class="bento-card reveal">
+                        <div>
+                            <p class="bento-label">Biography</p>
+                            <p>Hello! I'm an 18-year-old from Oman. When I was a kid I taught myself how to make games, do photography, and make short YouTube videos.</p>
+                            <p>I like a lot of things, such as gaming, adventures, and being productive.</p>
                         </div>
-                        <div class="flip-card-back">
-                            <p>Experience fast-paced puzzle action and power up lightbulbs!</p>
-                            <span class="flip-hint">↺ Click to Flip Back</span>
+                    </article>
+
+                    <!-- Card 2: Center Brand Showcase -->
+                    <article class="bento-card brand-showcase-card reveal reveal-delay-1">
+                        <div class="brand-avatar">
+                            <img src="Highres%20ORYX.png" alt="Oryx" onerror="this.parentElement.classList.add('is-fallback')">
+                            <div class="brand-avatar-fallback" aria-hidden="true">OX</div>
+                        </div>
+                        <div class="brand-wordmark">ORYX</div>
+                        <!-- <div class="meta-pills">
+                            <span class="meta-pill">Oman</span>
+                            <span class="meta-pill">18 y/o</span>
+                            <span class="meta-pill">Indie Dev</span>
+                        </div> -->
+                    </article>
+
+                    <!-- Card 3: Education & Vision -->
+                    <article class="bento-card reveal reveal-delay-2">
+                        <div>
+                            <p class="bento-label">Education &amp; Vision</p>
+                            <p>I'm currently studying at Sultan Qaboos University (SQU) in the economics field. It's my freshman year, so I'm pretty new.</p>
+                            <p>I plan to make money from selling games or game assets, or by doing photography as a freelancer.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             RECENT GAMES SECTION
+             ================================================================== -->
+        <section class="section" id="games">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="eyebrow">PORTFOLIO</p>
+                    <h2 class="section-title">My recent games.</h2>
+                    <p class="section-subtitle">Tap any artwork to peek inside.</p>
+                </div>
+
+                <div class="games-grid">
+                    <!-- Game 1: Zapin Bulbz -->
+                    <article class="game-card reveal">
+                        <div>
+                            <div class="game-meta-top">
+                                <span class="platform-label">Itch.io</span>
+                            </div>
+
+                            <div class="flip-card" role="button" tabindex="0" aria-label="Flip Zapin Bulbz card" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front">
+                                        <img src="../../Downloads/ZiuBG2.png" alt="Zapin Bulbz" onerror="this.parentElement.classList.add('is-fallback')">
+                                        <div class="art-fallback art-fallback-zapin" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+                                            <span>Zapin Bulbz</span>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back">
+                                        <p>Experience fast-paced puzzle action and power up lightbulbs!</p>
+                                        <span class="flip-hint">Tap to flip back</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="game-title">Zapin Bulbz</h3>
+                            <div class="tag-row">
+                                <span class="tag-pill">Unity</span>
+                                <span class="tag-pill">Puzzle</span>
+                                <span class="tag-pill">Arcade</span>
+                            </div>
+                        </div>
+
+                        <a class="btn-apple-primary game-play-btn" href="https://oryx-studios.itch.io/zapin-bulbz" target="_blank" rel="noopener noreferrer">Play on Itch.io</a>
+                    </article>
+
+                    <!-- Game 2: LIMINALITIES -->
+                    <article class="game-card reveal reveal-delay-1">
+                        <div>
+                            <div class="game-meta-top">
+                                <span class="platform-label">Itch.io</span>
+                            </div>
+
+                            <div class="flip-card" role="button" tabindex="0" aria-label="Flip LIMINALITIES card" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front">
+                                        <img src="../../Downloads/Rkve9H.png" alt="LIMINALITIES" onerror="this.parentElement.classList.add('is-fallback')">
+                                        <div class="art-fallback art-fallback-liminal" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 12h18"/></svg>
+                                            <span>LIMINALITIES</span>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back">
+                                        <p>Traverse surreal and eerie liminal environments in 3D.</p>
+                                        <span class="flip-hint">Tap to flip back</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="game-title">LIMINALITIES</h3>
+                            <div class="tag-row">
+                                <span class="tag-pill">Atmospheric</span>
+                                <span class="tag-pill">Exploration</span>
+                                <span class="tag-pill">3D</span>
+                            </div>
+                        </div>
+
+                        <a class="btn-apple-primary game-play-btn" href="https://oryx-studios.itch.io/liminalities" target="_blank" rel="noopener noreferrer">Play on Itch.io</a>
+                    </article>
+
+                    <!-- Game 3: DATASHIP -->
+                    <article class="game-card reveal reveal-delay-2">
+                        <div>
+                            <div class="game-meta-top">
+                                <span class="platform-label">Itch.io</span>
+                            </div>
+
+                            <div class="flip-card" role="button" tabindex="0" aria-label="Flip DATASHIP card" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front">
+                                        <img src="../../Downloads/NYyPiR.png" alt="DATASHIP" onerror="this.parentElement.classList.add('is-fallback')">
+                                        <div class="art-fallback art-fallback-dataship" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><polygon points="12 2 22 20 12 16 2 20 12 2"/></svg>
+                                            <span>DATASHIP</span>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back">
+                                        <p>Command your data ship through futuristic cyberspace corridors.</p>
+                                        <span class="flip-hint">Tap to flip back</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="game-title">DATASHIP</h3>
+                            <div class="tag-row">
+                                <span class="tag-pill">Sci-Fi</span>
+                                <span class="tag-pill">Action</span>
+                                <span class="tag-pill">Indie</span>
+                            </div>
+                        </div>
+
+                        <a class="btn-apple-primary game-play-btn" href="https://oryx-studios.itch.io/data-ship" target="_blank" rel="noopener noreferrer">Play on Itch.io</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ONGOING PROJECT — CAVERN'S ABYSS (FLAGSHIP PRO SHOWCASE)
+             ================================================================== -->
+        <section class="section section-alt" id="abyss">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="eyebrow">ONGOING PROJECT</p>
+                    <h2 class="section-title">Built for the deep.</h2>
+                </div>
+
+                <div class="pro-showcase reveal">
+                    <!-- Interactive Media Gallery -->
+                    <div class="abyss-gallery">
+                        <div class="abyss-stage" id="abyssStage">
+                            <img id="abyssMainImg" src="CA%20ss%20main.png" alt="Cavern’s Abyss main preview" onerror="this.parentElement.classList.add('is-fallback')">
+                            <div class="art-fallback art-fallback-abyss" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M3 20h18L16 7l-4 6-3-4-6 11Z"/><circle cx="17.5" cy="5.5" r="1.5"/></svg>
+                                <span id="abyssFallbackCaption">Cavern’s Abyss — Scene 01</span>
+                            </div>
+                        </div>
+
+                        <div class="abyss-thumbs" role="tablist" aria-label="Cavern's Abyss screenshots">
+                            <button class="abyss-thumb active" type="button" data-src="CA%20ss%20main.png" data-caption="Cavern’s Abyss — Scene 01" aria-label="View main screenshot">
+                                <img src="CA%20ss%20main.png" alt="Cavern’s Abyss main" onerror="this.parentElement.classList.add('is-fallback')">
+                                <div class="art-fallback art-fallback-abyss" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M3 20h18L16 7l-4 6-3-4-6 11Z"/></svg>
+                                    <span>01</span>
+                                </div>
+                            </button>
+                            <button class="abyss-thumb" type="button" data-src="CA%20SS%202.png" data-caption="Cavern’s Abyss — Scene 02" aria-label="View screenshot 2">
+                                <img src="CA%20SS%202.png" alt="Cavern’s Abyss screenshot 2" onerror="this.parentElement.classList.add('is-fallback')">
+                                <div class="art-fallback art-fallback-abyss" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M3 20h18L16 7l-4 6-3-4-6 11Z"/></svg>
+                                    <span>02</span>
+                                </div>
+                            </button>
+                            <button class="abyss-thumb" type="button" data-src="CA%20SS%203.png" data-caption="Cavern’s Abyss — Scene 03" aria-label="View screenshot 3">
+                                <img src="CA%20SS%203.png" alt="Cavern’s Abyss screenshot 3" onerror="this.parentElement.classList.add('is-fallback')">
+                                <div class="art-fallback art-fallback-abyss" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M3 20h18L16 7l-4 6-3-4-6 11Z"/></svg>
+                                    <span>03</span>
+                                </div>
+                            </button>
+                            <button class="abyss-thumb" type="button" data-src="CA%20SS%204.png" data-caption="Cavern’s Abyss — Scene 04" aria-label="View screenshot 4">
+                                <img src="CA%20SS%204.png" alt="Cavern’s Abyss screenshot 4" onerror="this.parentElement.classList.add('is-fallback')">
+                                <div class="art-fallback art-fallback-abyss" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M3 20h18L16 7l-4 6-3-4-6 11Z"/></svg>
+                                    <span>04</span>
+                                </div>
+                            </button>
                         </div>
                     </div>
-                </div>
 
-                <h3>Zapin Bulbz</h3>
-                <div class="game-tags">
-                    <span class="tag">Unity</span>
-                    <span class="tag">Puzzle</span>
-                    <span class="tag">Arcade</span>
-                </div>
-            </div>
-            <a class="play-btn" href="https://oryx-studios.itch.io/zapin-bulbz" target="_blank">Play on Itch.io &rarr;</a>
-        </div>
+                    <!-- Project Details & Feature Tiles -->
+                    <div class="abyss-details">
+                        <div>
+                            <div class="status-pill">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span>In Development</span>
+                            </div>
 
-        <div class="game">
-            <div>
-                <div class="game-top-info">
-                    <span style="font-size: 0.8rem; opacity: 0.6;">Itch.io</span>
-                </div>
+                            <h3 class="abyss-title">Cavern’s Abyss</h3>
 
-                <!-- 3D Flip Card -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <img src="Rkve9H.png" alt="LIMINALITIES">
+                            <div class="tag-row" style="margin-bottom: 18px;">
+                                <span class="tag-pill">Puzzle</span>
+                                <span class="tag-pill">Horror</span>
+                                <span class="tag-pill">Exploration</span>
+                                <span class="tag-pill">Co-op Duo</span>
+                            </div>
+
+                            <p class="abyss-desc">You fall into a well and wake up deep underground. The only way out is through the cave, so find your way through the dark, solve its puzzles, and try to make it back to the surface.</p>
                         </div>
-                        <div class="flip-card-back">
-                            <p>Traverse surreal and eerie liminal environments in 3D.</p>
-                            <span class="flip-hint">↺ Click to Flip Back</span>
-                        </div>
+
+                        <ul class="abyss-features">
+                            <li class="abyss-feature-tile">
+                                <strong>Survive</strong>
+                                <span>You are alone. or not... you will find out xd</span>
+                            </li>
+                            <li class="abyss-feature-tile">
+                                <strong>Cave puzzles</strong>
+                                <span>Read the environment and work out the way forward, or don't... idc.</span>
+                            </li>
+                            <li class="abyss-feature-tile">
+                                <strong>Slow-burn horror</strong>
+                                <span>The deeper you go, the less the cave feels like just a cave. ts shakespear stuff is cringe istg-</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
-
-                <h3>LIMINALITIES</h3>
-                <div class="game-tags">
-                    <span class="tag">Atmospheric</span>
-                    <span class="tag">Exploration</span>
-                    <span class="tag">3D</span>
-                </div>
             </div>
-            <a class="play-btn" href="https://oryx-studios.itch.io/liminalities" target="_blank">Play on Itch.io &rarr;</a>
-        </div>
+        </section>
 
-        <div class="game">
-            <div>
-                <div class="game-top-info">
-                    <span style="font-size: 0.8rem; opacity: 0.6;">Itch.io</span>
+        <!-- ==================================================================
+             INSTAGRAM PHOTOSHOOTS
+             ================================================================== -->
+        <section class="section" id="photos">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="eyebrow">PHOTOGRAPHY</p>
+                    <h2 class="section-title">My Instagram photoshoots.</h2>
                 </div>
 
-                <!-- 3D Flip Card -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <img src="NYyPiR.png" alt="DATASHIP">
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Command your data ship through futuristic cyberspace corridors.</p>
-                            <span class="flip-hint">↺ Click to Flip Back</span>
-                        </div>
+                <div class="gallery-frame reveal">
+                    <script src="https://elfsightcdn.com/platform.js" async></script>
+                    <div class="elfsight-app-cdfaac85-c26c-4150-a07e-e270f61118d4" data-elfsight-app-lazy></div>
+
+                    <div class="gallery-footer">
+                        <span>Captured on DSLR, mirrorless, and mobile lenses.</span>
+                        <a href="https://www.instagram.com/oryx_dev/" target="_blank" rel="noopener noreferrer" class="btn-apple-link" style="font-size: 15px;">
+                            View @oryx_dev on Instagram <span class="chevron" aria-hidden="true">&rsaquo;</span>
+                        </a>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <h3>DATASHIP</h3>
-                <div class="game-tags">
-                    <span class="tag">Sci-Fi</span>
-                    <span class="tag">Action</span>
-                    <span class="tag">Indie</span>
+        <!-- ==================================================================
+             SKILL SET (APPLE BENTO CARDS)
+             ================================================================== -->
+        <section class="section section-alt" id="Skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="eyebrow">CAPABILITIES</p>
+                    <h2 class="section-title">My skill set.</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Skill 1: Game Development -->
+                    <article class="bento-card reveal">
+                        <div>
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                                    <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+                                </svg>
+                            </div>
+                            <h3 class="skill-title">Game Development</h3>
+                            <p class="skill-desc">Ever since I was 11, I started learning game development. Now I have more than 3 years of experience with Unity, Blender, Audacity, and many other game development related software.</p>
+                        </div>
+                        <div class="skill-tools">
+                            <span class="tag-pill">Unity</span>
+                            <span class="tag-pill">C#</span>
+                            <span class="tag-pill">Blender</span>
+                            <span class="tag-pill">Audacity</span>
+                        </div>
+                    </article>
+
+                    <!-- Skill 2: Photography -->
+                    <article class="bento-card reveal reveal-delay-1">
+                        <div>
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                    <circle cx="12" cy="13" r="4"></circle>
+                                </svg>
+                            </div>
+                            <h3 class="skill-title">Photography</h3>
+                            <p class="skill-desc">I have an intermediate level of skill with cameras, photo editing software, and color grading. I have used cameras ranging from phones to full frame DSLR cameras.</p>
+                        </div>
+                        <div class="skill-tools">
+                            <span class="tag-pill">DSLR / Mirrorless</span>
+                            <span class="tag-pill">Photoshop</span>
+                            <span class="tag-pill">Color Grading</span>
+                        </div>
+                    </article>
+
+                    <!-- Skill 3: Video Editing -->
+                    <article class="bento-card reveal reveal-delay-2">
+                        <div>
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                                    <polygon points="10 9 15 12 10 15 10 9"></polygon>
+                                </svg>
+                            </div>
+                            <h3 class="skill-title">Video Editing</h3>
+                            <p class="skill-desc">My skills vary between real life video shoots and in-game rendering, and that includes editing and publishing. Semi expert skills in DaVinci Resolve and VFX in Blender.</p>
+                        </div>
+                        <div class="skill-tools">
+                            <span class="tag-pill">DaVinci Resolve</span>
+                            <span class="tag-pill">Blender VFX</span>
+                            <span class="tag-pill">In-Game Rendering</span>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <a class="play-btn" href="https://oryx-studios.itch.io/data-ship" target="_blank">Play on Itch.io &rarr;</a>
-        </div>
-    </div>
-</section>
+        </section>
 
-<!-- ONGOING PROJECT -->
-<section id="abyss">
-    <h2>Ongoing project</h2>
-    <div class="abyss">
-        <div class="abyss-media">
-            <div class="abyss-main">
-                <img src="CA%20ss%20main.png" alt="Cavern’s Abyss (placeholder)">
-            </div>
-            <div class="abyss-shots">
-                <div><img src="CA%20SS%202.png" alt="Cavern’s Abyss screenshot 1 (placeholder)"></div>
-                <div><img src="CA%20SS%203.png" alt="Cavern’s Abyss screenshot 2 (placeholder)"></div>
-                <div><img src="CA%20SS%204.png" alt="Cavern’s Abyss screenshot 3 (placeholder)"></div>
-            </div>
-        </div>
+        <!-- ==================================================================
+             CLOSING CTA SECTION
+             ================================================================== -->
+        <section class="cta-section" id="contact">
+            <div class="cta-inner reveal">
+                <p class="eyebrow">CONTACT</p>
+                <h2 class="section-title">Let’s Work Together.</h2>
+                <p class="section-subtitle">Have a game project in mind, need 3D assets, or interested in a photography shoot?</p>
 
-        <div class="abyss-info">
-            <div>
-                <div class="game-top-info">
-                    <span class="status-badge"><span class="dot"></span>In Development</span>
+                <div class="cta-buttons">
+                    <a href="mailto:alajmijafar14@gmail.com" class="btn-apple-primary">Email Me</a>
+                    <a href="https://discord.gg/ZprngSgpBy" target="_blank" rel="noopener noreferrer" class="btn-apple-secondary">Discord: oryx_dev</a>
                 </div>
-                <h3>Cavern’s Abyss</h3>
-                <div class="game-tags">
-                    <span class="tag">Puzzle</span>
-                    <span class="tag">Horror</span>
-                    <span class="tag">Exploration</span>
-                    <span class="tag">Co-op Duo</span>
-                </div>
-                <p>Two people fall into a well and wake up deep underground. The only way out is through the cave, so find your way through the dark, solve its puzzles, and try to make it back to the surface.</p>
             </div>
+        </section>
+    </main>
 
-            <ul class="abyss-features">
-                <li><strong>// Survive</strong><span>You are alone. or not... you will find out xd</span></li>
-                <li><strong>// Cave puzzles</strong><span>Read the environment and work out the way forward, or don't... idc.</span></li>
-                <li><strong>// Slow-burn horror</strong><span>The deeper you go, the less the cave feels like just a cave. ts shakespear stuff is cringe istg-</span></li>
-            </ul>
-
-        </div>
-    </div>
-</section>
-
-<section id="photos">
-    <h2>My Instagram photoshoots</h2>
-    <div class="photo">
-        <div class="insta-container">
-            <script src="https://elfsightcdn.com/platform.js" async></script>
-            <div class="elfsight-app-cdfaac85-c26c-4150-a07e-e270f61118d4" data-elfsight-app-lazy></div>
-        </div>
-    </div>
-</section>
-
-<section id="Skills">
-    <h2>My skill set</h2>
-    <div class="games">
-        <div class="skill">
-            <h3>Game Development</h3>
-            <p>Ever since I was 11, I started learning game development. Now I have more than 3 years of experience with Unity, Blender, Audacity, and many other game development related software.</p>
-            <div class="tools-list">
-                <span class="tool-badge">Unity</span>
-                <span class="tool-badge">C#</span>
-                <span class="tool-badge">Blender</span>
-                <span class="tool-badge">Audacity</span>
+    <!-- ======================================================================
+         MINIMAL APPLE FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>Copyright &copy; 2026 oryx_dev. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#top">Top</a>
+                <a href="#about">About</a>
+                <a href="#games">Games</a>
+                <a href="#abyss">Abyss</a>
+                <a href="#photos">Photos</a>
+                <a href="#Skills">Skills</a>
             </div>
         </div>
-        <div class="skill">
-            <h3>Photography</h3>
-            <p>I have an intermediate level of skill with cameras, photo editing software, and color grading. I have used cameras ranging from phones to full frame DSLR cameras.</p>
-            <div class="tools-list">
-                <span class="tool-badge">DSLR / Mirrorless</span>
-                <span class="tool-badge">Photoshop</span>
-                <span class="tool-badge">Color Grading</span>
-            </div>
-        </div>
-        <div class="skill">
-            <h3>Video Editing</h3>
-            <p>My skills vary between real life video shoots and in-game rendering, and that includes editing and publishing. Semi expert skills in DaVinci Resolve and VFX in Blender.</p>
-            <div class="tools-list">
-                <span class="tool-badge">DaVinci Resolve</span>
-                <span class="tool-badge">Blender VFX</span>
-                <span class="tool-badge">In-Game Rendering</span>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="cta-section">
-    <h2>Let's Work Together</h2>
-    <p style="margin-bottom: 20px; color: var(--text); opacity: 0.8;">Have a game project in mind, need 3D assets, or interested in a photography shoot?</p>
-    <div class="contact-buttons-wrapper">
-        <a href="mailto:alajmijafar14@gmail.com" class="contact-btn">Email Me</a>
-        <a href="https://discord.gg/ZprngSgpBy" target="_blank" class="contact-btn">Discord: oryx_dev</a>
-    </div>
-</section>
+    </footer>
 
-<footer>&copy; 2026 oryx_dev</footer>
-
-<script>
-
-    function toggleTheme() {
-        const body = document.body;
-        const btn = document.getElementById('themeToggleBtn');
-        if (body.getAttribute('data-theme') === 'dark') {
-            body.setAttribute('data-theme', 'light');
-            btn.textContent = 'Dark';
-        } else {
-            body.setAttribute('data-theme', 'dark');
-            btn.textContent = 'Light';
-        }
-    }
-
-    // Highlight the nav link of the section currently in view
-    const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
-    const navSections = navLinks.map(l => document.querySelector(l.getAttribute('href')));
-
-    function updateActiveNav() {
-        let current = -1;
-        navSections.forEach((sec, i) => {
-            if (sec && sec.getBoundingClientRect().top <= 140) current = i;
-        });
-        navLinks.forEach((l, i) => l.classList.toggle('active', i === current));
-    }
-
-    window.addEventListener('scroll', updateActiveNav);
-    updateActiveNav();
-
-
-    const spheres = document.querySelectorAll('.gradient-sphere');
-    let mouseX = 0, mouseY = 0;
-
-    window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth - 0.5) * 25;
-        mouseY = (e.clientY / window.innerHeight - 0.5) * 25;
-        updateSpheres();
-    });
-
-    window.addEventListener('scroll', () => {
-        updateSpheres();
-    });
-
-    function updateSpheres() {
-        const scrollY = window.scrollY;
-        spheres.forEach((sphere, index) => {
-
-            const scrollSpeed = (index + 1) * 0.12;
-            const mouseFactor = (index + 1) * 0.3;
-            sphere.style.transform = `translate3d(${mouseX * mouseFactor}px, ${scrollY * scrollSpeed + mouseY * mouseFactor}px, 0)`;
-        });
-    }
-
-    // Dynamic particle generator
-    const particlesContainer = document.getElementById('particles-container');
-    const particleCount = 30;
-
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-
-        const size = Math.random() * 3 + 1;
-        const left = Math.random() * 100;
-        const top = Math.random() * 100;
-        const delay = Math.random() * 8;
-        const duration = Math.random() * 6 + 6;
-
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${left}%`;
-        particle.style.top = `${top}%`;
-        particle.style.animationDelay = `${delay}s`;
-        particle.style.animationDuration = `${duration}s`;
-
-        particlesContainer.appendChild(particle);
-    }
-</script>
-<script>
-    // Liquid glass: SVG displacement map used as a backdrop-filter, so the page behind each glass
-    // surface is refracted live (bends at the edges like a thick lens). Chromium only (Chrome, Edge,
-    // Opera, Android Chrome). Safari/Firefox simply keep the normal blur from the CSS.
-    (function () {
-        if (!/Chrome\//.test(navigator.userAgent)) return;
-
-        const NS = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('width', '0');
-        svg.setAttribute('height', '0');
-        svg.style.cssText = 'position:absolute;pointer-events:none';
-        const defs = document.createElementNS(NS, 'defs');
-        svg.appendChild(defs);
-        document.body.appendChild(svg);
-
-        const presets = [
-            // bezel = width of the refracting rim in px, scale = rim bend strength, blur = softness of the see-through middle
-            ['.navbar', {bezel: 14, scale: 62, blur: 3}]
-        ];
-
-        function build(el, o, id) {
-            const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
-            if (!w || !h) return;
-            const bx = Math.min(0.5, o.bezel / w), by = Math.min(0.5, o.bezel / h);
-            const stops = (b, color) => [[0, 255], [0.25 * b, 170], [0.6 * b, 140], [b, 128],
-                [1 - b, 128], [1 - 0.6 * b, 116], [1 - 0.25 * b, 86], [1, 0]]
-                .map(([o, v]) => `<stop offset='${o.toFixed(4)}' stop-color='${color(v)}'/>`).join('');
-            const map =
-                `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><defs>` +
-                `<linearGradient id='x' x1='0' y1='0' x2='1' y2='0'>${stops(bx, v => `rgb(${v},0,0)`)}</linearGradient>` +
-                `<linearGradient id='y' x1='0' y1='0' x2='0' y2='1'>${stops(by, v => `rgb(0,${v},0)`)}</linearGradient>` +
-                `</defs>` +
-                `<rect width='${w}' height='${h}' fill='black'/>` +
-                `<rect width='${w}' height='${h}' fill='url(#x)'/>` +
-                `<rect width='${w}' height='${h}' fill='url(#y)' style='mix-blend-mode:screen'/>` +
-                `</svg>`;
-            const uri = 'data:image/svg+xml;utf8,' + encodeURIComponent(map);
-            const old = defs.querySelector('#' + id);
-            if (old) old.remove();
-            defs.insertAdjacentHTML('beforeend',
-                `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB">` +
-                `<feImage href="${uri}" x="0" y="0" width="${w}" height="${h}" result="map"/>` +
-                `<feDisplacementMap in="SourceGraphic" in2="map" scale="${o.scale}" xChannelSelector="R" yChannelSelector="G"/>` +
-                `</filter>`);
-            el.style.backdropFilter = `blur(${o.blur}px) url(#${id}) saturate(1.4)`;
-            el.classList.add('lg-on');
-        }
-
-        let n = 0;
-        const ro = new ResizeObserver(entries => entries.forEach(e => e.target._lg && build(e.target, e.target._lg.o, e.target._lg.id)));
-        presets.forEach(([selector, opts]) => {
-            document.querySelectorAll(selector).forEach(el => {
-                el._lg = {o: opts, id: 'lg-' + (n++)};
-                build(el, el._lg.o, el._lg.id);
-                ro.observe(el);
+    <script>
+        (function () {
+            /* ------------------------------------------------------------------
+               0. PRELOAD & SIZE SIDEWAYS HERO BACKGROUND IMAGES
+               ------------------------------------------------------------------ */
+            [
+                'https://cdn.cosmos.so/151184ca-bb2b-4bf5-9dfe-926308fc40e6?format=webp',
+                'https://cdn.cosmos.so/01a1e258-3e15-73c8-96d7-98f594aabade?format=webp'
+            ].forEach(function (url) {
+                var img = new Image();
+                img.src = url;
             });
-        });
-    })();
-</script>
+
+            const heroEl = document.querySelector('.hero');
+            const heroBgImages = Array.from(document.querySelectorAll('.hero-bg-img'));
+
+            function syncHeroBgSize() {
+                if (!heroEl || !heroBgImages.length) return;
+                const w = heroEl.offsetWidth;
+                const h = heroEl.offsetHeight;
+                if (!w || !h) return;
+                heroBgImages.forEach(function (img) {
+                    img.style.width = (h + 4) + 'px';
+                    img.style.height = (w + 4) + 'px';
+                });
+            }
+
+            syncHeroBgSize();
+            if ('ResizeObserver' in window && heroEl) {
+                new ResizeObserver(syncHeroBgSize).observe(heroEl);
+            } else {
+                window.addEventListener('resize', syncHeroBgSize, { passive: true });
+            }
+
+            /* ------------------------------------------------------------------
+               1. THEME TOGGLE (Gradual Top-Right -> Bottom-Left Radial Sweep)
+               ------------------------------------------------------------------ */
+            const root = document.documentElement;
+            const themeBtn = document.getElementById('themeToggleBtn');
+            const themeLabel = document.getElementById('themeLabel');
+            const iconSun = document.getElementById('themeIconSun');
+            const iconMoon = document.getElementById('themeIconMoon');
+
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                const isDark = theme === 'dark';
+                themeLabel.textContent = isDark ? 'Light' : 'Dark';
+                iconSun.style.display = isDark ? 'block' : 'none';
+                iconMoon.style.display = isDark ? 'none' : 'block';
+                try {
+                    localStorage.setItem('oryx-theme', theme);
+                } catch (e) {
+                    /* Ignore storage errors in restricted contexts */
+                }
+            }
+
+            try {
+                const saved = localStorage.getItem('oryx-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    applyTheme(saved);
+                }
+            } catch (e) {
+                /* Default dark theme remains active */
+            }
+
+            themeBtn.addEventListener('click', function () {
+                const current = root.getAttribute('data-theme') || 'dark';
+                const nextTheme = current === 'dark' ? 'light' : 'dark';
+                const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                if (typeof document.startViewTransition !== 'function' || prefersReducedMotion) {
+                    applyTheme(nextTheme);
+                    return;
+                }
+
+                const rect = themeBtn.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                const endRadius = Math.hypot(
+                    Math.max(x, window.innerWidth - x),
+                    Math.max(y, window.innerHeight - y)
+                );
+
+                const transition = document.startViewTransition(function () {
+                    applyTheme(nextTheme);
+                });
+
+                transition.ready.then(function () {
+                    document.documentElement.animate(
+                        {
+                            clipPath: [
+                                `circle(0px at ${x}px ${y}px)`,
+                                `circle(${endRadius}px at ${x}px ${y}px)`
+                            ]
+                        },
+                        {
+                            duration: 750,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            pseudoElement: '::view-transition-new(root)'
+                        }
+                    );
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               2. MOBILE NAVIGATION DRAWER
+               ------------------------------------------------------------------ */
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+
+            mobileBtn.addEventListener('click', function () {
+                const isOpen = mobileDrawer.classList.toggle('open');
+                mobileBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            mobileDrawer.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    mobileDrawer.classList.remove('open');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               3. ACTIVE NAV LINK ON SCROLL
+               ------------------------------------------------------------------ */
+            const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+            const sections = navLinks.map(function (link) {
+                return document.querySelector(link.getAttribute('href'));
+            });
+
+            function updateActiveNav() {
+                let activeIndex = -1;
+                sections.forEach(function (sec, idx) {
+                    if (sec && sec.getBoundingClientRect().top <= 120) {
+                        activeIndex = idx;
+                    }
+                });
+                navLinks.forEach(function (link, idx) {
+                    link.classList.toggle('active', idx === activeIndex);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+
+            /* ------------------------------------------------------------------
+               4. ACCESSIBLE KEYBOARD SUPPORT FOR 3D FLIP CARDS
+               ------------------------------------------------------------------ */
+            document.querySelectorAll('.flip-card').forEach(function (card) {
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.classList.toggle('flipped');
+                    }
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               5. CAVERN'S ABYSS INTERACTIVE MEDIA GALLERY
+               ------------------------------------------------------------------ */
+            const stage = document.getElementById('abyssStage');
+            const mainImg = document.getElementById('abyssMainImg');
+            const fallbackCaption = document.getElementById('abyssFallbackCaption');
+            const thumbs = Array.from(document.querySelectorAll('.abyss-thumb'));
+
+            thumbs.forEach(function (thumb) {
+                thumb.addEventListener('click', function () {
+                    if (thumb.classList.contains('active')) return;
+
+                    thumbs.forEach(function (t) { t.classList.remove('active'); });
+                    thumb.classList.add('active');
+
+                    const nextSrc = thumb.getAttribute('data-src');
+                    const nextCaption = thumb.getAttribute('data-caption');
+
+                    stage.classList.add('swapping');
+                    setTimeout(function () {
+                        stage.classList.remove('is-fallback');
+                        fallbackCaption.textContent = nextCaption;
+                        mainImg.alt = nextCaption;
+                        mainImg.src = nextSrc;
+                        stage.classList.remove('swapping');
+                    }, 160);
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               6. SMOOTH SCROLL-REVEAL (IntersectionObserver)
+               ------------------------------------------------------------------ */
+            const revealItems = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+                revealItems.forEach(function (el) {
+                    if (!el.classList.contains('is-visible')) {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealItems.forEach(function (el) {
+                    el.classList.add('is-visible');
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
